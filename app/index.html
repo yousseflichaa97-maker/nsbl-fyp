@@ -6,13 +6,14 @@
 <title>NSBL App | National Seed Bank of Lebanon</title>
 <meta name="description" content="Clickable prototype of the National Seed Bank of Lebanon app.">
 <meta name="theme-color" content="#112C3D">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon-green.png">
 <!-- NSBL app prototype. Plain HTML/CSS/JS, works offline, no libraries.
      Screens: 05 Digital/Website Screens/NSBL_App_Screen_1..8.png, copied as they are (no crop, no edit).
-     Tap the right half of the phone (or press →) for next, the left half (or ←) for back, or use the dots. -->
+     Interactive: tap the buttons, cards and tabs drawn on each screen (invisible hotspots over the images).
+     Tapping anywhere else briefly outlines what can be tapped. ← → and the dots still step through the screens. -->
 <style>
 @font-face { font-family: "Secular One"; src: url("assets/fonts/SecularOne-Regular.ttf") format("truetype"); font-display: swap; }
-:root { --navy: #112C3D; --cream: #FAF9F5; --amber: #F2B43D; --grey: #989EA7; --line: rgba(250,249,245,.22); }
+:root { --navy: #112C3D; --cream: #FAF9F5; --amber: #6FB35A; --grey: #989EA7; --line: rgba(250,249,245,.22); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 /* Responsive layout: the phone takes all the space left over, at any screen size.
@@ -37,9 +38,11 @@ body {
 .phone { grid-area: phone; position: relative; height: 100%; max-height: 980px; aspect-ratio: 820 / 1670; max-width: 100%; min-height: 0; }
 .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .phone img.is-on { opacity: 1; }
-.tap { position: absolute; top: 0; bottom: 0; width: 50%; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.tap--prev { left: 0; cursor: w-resize; } .tap--next { right: 0; cursor: e-resize; }
-.tap:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 12px; }
+.hots { position: absolute; inset: 0; }
+.hot { position: absolute; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent;
+  outline: 2px solid transparent; outline-offset: 0; transition: outline-color .2s, background-color .2s; }
+.hot:hover { background: rgba(250,249,245,.06); }
+.hot:focus-visible, .hots.reveal .hot { outline-color: var(--amber); background: rgba(111,179,90,.12); }
 
 .title { text-align: center; margin: 0; }
 .title small { display: block; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
@@ -65,25 +68,24 @@ body {
 </style>
 </head>
 <body>
-<header class="top"><img src="assets/horizontal-cream.png" alt="NSBL, National Seed Bank of Lebanon" width="520" height="180"><span>App prototype</span></header>
+<header class="top"><img src="assets/horizontal-cream-green.png" alt="NSBL, National Seed Bank of Lebanon" width="520" height="180"><span>App prototype</span></header>
 
-<main class="phone" aria-roledescription="carousel" aria-label="NSBL app screens">
-  <img src="assets/screens/screen-1.png" width="820" height="1670" alt="App screen 1: It’s Beyond Roots, welcome screen" class="is-on">
-  <img src="assets/screens/screen-2.png" width="820" height="1670" alt="App screen 2: Resting Status">
-  <img src="assets/screens/screen-3.png" width="820" height="1670" alt="App screen 3: The Living Collection">
-  <img src="assets/screens/screen-4.png" width="820" height="1670" alt="App screen 4: Lebanese Emmer Wheat, seed detail">
-  <img src="assets/screens/screen-5.png" width="820" height="1670" alt="App screen 5: The Seed Journey">
-  <img src="assets/screens/screen-6.png" width="820" height="1670" alt="App screen 6: Arctic Sovereign Backup">
-  <img src="assets/screens/screen-7.png" width="820" height="1670" alt="App screen 7: Scan Seed Passport">
-  <img src="assets/screens/screen-8.png" width="820" height="1670" alt="App screen 8: LARI Central Station">
-  <button class="tap tap--prev" type="button" aria-label="Previous screen"></button>
-  <button class="tap tap--next" type="button" aria-label="Next screen"></button>
+<main class="phone" aria-label="NSBL app prototype">
+  <img src="assets/screens/screen-1-green.png" width="820" height="1670" alt="App screen 1: It’s Beyond Roots, welcome screen" class="is-on">
+  <img src="assets/screens/screen-2-green.png" width="820" height="1670" alt="App screen 2: Resting Status">
+  <img src="assets/screens/screen-3-green.png" width="820" height="1670" alt="App screen 3: The Living Collection">
+  <img src="assets/screens/screen-4-green.png" width="820" height="1670" alt="App screen 4: Lebanese Emmer Wheat, seed detail">
+  <img src="assets/screens/screen-5-green.png" width="820" height="1670" alt="App screen 5: The Seed Journey">
+  <img src="assets/screens/screen-6-green.png" width="820" height="1670" alt="App screen 6: Arctic Sovereign Backup">
+  <img src="assets/screens/screen-7-green.png" width="820" height="1670" alt="App screen 7: Scan Seed Passport">
+  <img src="assets/screens/screen-8-green.png" width="820" height="1670" alt="App screen 8: LARI Central Station">
+  <div class="hots"></div>
 </main>
 
 <div class="info">
 <p class="title" aria-live="polite"><small id="count">01 / 08</small><b id="name">It’s Beyond Roots</b></p>
 <nav class="dots" aria-label="Jump to a screen"></nav>
-<p class="hint">Tap the right side for next, the left side for back, or use ← →</p>
+<p class="hint">Tap the buttons and tabs on the phone, or use ← →</p>
 </div>
 
 <script>
@@ -113,10 +115,44 @@ body {
     count.textContent = pad(i + 1) + " / " + pad(imgs.length);
     name.textContent = titles[i];
     current = i;
+    hots.classList.remove("reveal"); buildHots(i);
   }
 
-  document.querySelector(".tap--next").addEventListener("click", function () { show(current + 1); });
-  document.querySelector(".tap--prev").addEventListener("click", function () { show(current - 1); });
+  // Hotspots in screen pixels (each screen image is 820 × 1670): [x, y, w, h, target screen (1-8) or URL, label]
+  var W = 820, H = 1670;
+  function tabs(y) {               // bottom tab bar: Sanctuary, Explore, Scan QR, Svalbard, Visit
+    return [[40, y - 50, 150, 100, 2, "Sanctuary"], [190, y - 50, 155, 100, 3, "Explore"], [345, y - 50, 155, 100, 7, "Scan QR"],
+            [500, y - 50, 150, 100, 6, "Svalbard"], [650, y - 50, 130, 100, 8, "Visit"]];
+  }
+  var hot = [
+    [[88, 1350, 624, 110, 2, "Enter Sanctuary"]].concat(tabs(1569)),
+    [[76, 730, 648, 206, 4, "Lebanese Emmer Wheat"], [76, 972, 314, 176, 3, "The 6 Varieties"], [410, 972, 314, 176, 6, "Svalbard Track"]].concat(tabs(1595)),
+    [[74, 424, 650, 182, 4, "Lebanese Emmer Wheat"]].concat(tabs(1569)),
+    [[44, 175, 270, 50, 3, "Back to Explorer"], [74, 1272, 650, 108, 5, "View Seed Journey Timeline"]].concat(tabs(1604)),
+    tabs(1569),
+    tabs(1604),
+    [[74, 936, 650, 106, 4, "Simulate QR Recognition"]].concat(tabs(1604)),
+    [[74, 866, 650, 102, "../NSBL Website/visit.html", "Open Full Web Contact Portal"]].concat(tabs(1595))
+  ];
+  var hots = document.querySelector(".hots"), revealTimer;
+  function pct(v, of) { return (v / of * 100) + "%"; }
+  function buildHots(i) {
+    hots.innerHTML = "";
+    hot[i].forEach(function (h) {
+      var b = document.createElement(typeof h[4] === "string" ? "a" : "button");
+      b.className = "hot"; b.setAttribute("aria-label", h[5]);
+      b.style.left = pct(h[0], W); b.style.top = pct(h[1], H); b.style.width = pct(h[2], W); b.style.height = pct(h[3], H);
+      if (typeof h[4] === "string") { b.href = h[4]; b.target = "_blank"; b.rel = "noopener"; }
+      else { b.type = "button"; b.addEventListener("click", function (e) { e.stopPropagation(); show(h[4] - 1); }); }
+      hots.appendChild(b);
+    });
+  }
+  // A tap on a part of the screen that does nothing outlines what can be tapped, for a moment.
+  hots.addEventListener("click", function (e) {
+    if (e.target !== hots) return;
+    hots.classList.add("reveal"); clearTimeout(revealTimer);
+    revealTimer = setTimeout(function () { hots.classList.remove("reveal"); }, 900);
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(current + 1); }
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(current - 1); }

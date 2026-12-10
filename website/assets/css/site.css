@@ -1,6 +1,6 @@
 /* ==========================================================================
    NSBL · It's Beyond Roots — website
-   Navy #112C3D · Teal #135854 · Cream #FAF9F5 · Amber #F2B43D · Terracotta #F15E2D · Grey #989EA7
+   Navy #112C3D · Teal #135854 · Cream #FAF9F5 · Green #6FB35A · Terracotta #F15E2D · Grey #989EA7
    Secular One (display, one weight) + Noto Kufi Arabic (body)
    ========================================================================== */
 
@@ -13,7 +13,7 @@
   --soil: #07141C;        /* deepest layer */
   --teal: #135854;
   --cream: #FAF9F5;
-  --amber: #F2B43D;
+  --amber: #6FB35A;
   --terra: #F15E2D;
   --grey: #989EA7;
   --line: rgba(250, 249, 245, .22);
@@ -539,7 +539,7 @@ p, .prose, .lead { text-wrap: pretty; }
 a.btn { padding: 0 0 10px; border-radius: 0; background: none; border: 0; box-shadow: inset 0 -1px 0 rgba(250,249,245,.35); font-family: var(--display); font-weight: 400; font-size: clamp(19px, 1.5vw, 23px); letter-spacing: 0; gap: 14px; overflow: visible; transition: color .3s, box-shadow .4s var(--ease); }
 a.btn::before { display: none; }
 a.btn:hover { box-shadow: inset 0 -2px 0 currentColor; }
-a.btn--amber { color: var(--amber); box-shadow: inset 0 -1px 0 rgba(242,180,61,.55); }
+a.btn--amber { color: var(--amber); box-shadow: inset 0 -1px 0 rgba(111,179,90,.55); }
 a.btn--ghost { color: var(--cream); }
 a.btn--ghost:hover { color: var(--amber); }
 a.btn--navy { color: var(--navy); box-shadow: inset 0 -1px 0 rgba(17,44,61,.35); }
